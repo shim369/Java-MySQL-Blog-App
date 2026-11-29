@@ -13,9 +13,9 @@ import java.util.List;
 import beans.Blog;
 
 public class BlogDAO {
-    private final String JDBC_URL = "jdbc:mysql://localhost/javablog?characterEncoding=UTF-8&serverTimezone=Asia/Tokyo";
-    private final String DB_USER = "root";
-    private final String DB_PASS = "";
+    private final String JDBC_URL = DbConfig.JDBC_URL;
+    private final String DB_USER = DbConfig.DB_USER;
+    private final String DB_PASS = DbConfig.DB_PASS;
 
     static {
         try {

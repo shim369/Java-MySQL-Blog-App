@@ -10,9 +10,9 @@ import beans.Account;
 import beans.Login;
 
 public class AccountsDAO {
-	private final String JDBC_URL = "jdbc:mysql://localhost/javablog?characterEncoding=UTF-8&serverTimezone=Asia/Tokyo";
-	private final String DB_USER = "root";
-	private final String DB_PASS = "";
+	private final String JDBC_URL = DbConfig.JDBC_URL;
+	private final String DB_USER = DbConfig.DB_USER;
+	private final String DB_PASS = DbConfig.DB_PASS;
 
 	public Account findByLogin(Login login) {
 		try {
