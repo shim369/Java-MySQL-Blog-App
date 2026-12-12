@@ -10,6 +10,8 @@ Java のサーブレット・JSP・MySQL で、DAO を使った MVC の形で作
 | サーバー | Java 21 / Jakarta Servlet 6 / JSP + JSTL / Tomcat |
 | データベース | MySQL(JDBC・MySQL Connector/J 8.0) |
 
+![トップページ(ログイン前)](docs/top.png)
+
 ## 機能
 
 - アカウント登録とログイン・ログアウト(セッション)

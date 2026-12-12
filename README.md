@@ -10,6 +10,8 @@ Users create an account, log in, and write, edit and delete their own posts.
 | Server | Java 21 / Jakarta Servlet 6 / JSP + JSTL / Tomcat |
 | Database | MySQL (JDBC, MySQL Connector/J 8.0) |
 
+![Top page (before login)](docs/top.png)
+
 ## Features
 
 - Account registration and login / logout (session)
