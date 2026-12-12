@@ -2,53 +2,49 @@
 	pageEncoding="UTF-8"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ユーザー登録 | Java Blog</title>
-<link
-	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-	rel="stylesheet"
-	integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-	crossorigin="anonymous">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アカウント登録 | Java Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 	<%@ include file="header.jsp"%>
-	<main>
-		<div class="container p-5">
-			<h2 class="mb-5 text-center">ユーザー登録</h2>
-			<form action="EntryServlet" method="post">
-				<div class="mb-3">
-					<label class="form-label">ユーザーID</label> <input type="text"
-						name="userId" value="u01" class="form-control">
+	<main class="main-container">
+		<section class="page-panel">
+			<h1 class="page-title">// CREATE_OPERATOR</h1>
+			<form class="account-form form-grid" action="${pageContext.request.contextPath}/EntryServlet" method="post">
+				<div class="form-group">
+					<label for="userId">ユーザーID</label>
+					<input class="form-control" id="userId" type="text" name="userId" autocomplete="username" required>
 				</div>
-				<div class="mb-3">
-					<label class="form-label">パスワード</label> <input type="password"
-						name="pass" value="p01" class="form-control">
+				<div class="form-group">
+					<label for="pass">パスワード</label>
+					<input class="form-control" id="pass" type="password" name="pass" autocomplete="new-password" required>
 				</div>
-				<div class="mb-3">
-					<label class="form-label">メールアドレス</label> <input type="text"
-						name="mail" value="demo@example.com" class="form-control">
+				<div class="form-group">
+					<label for="mail">メールアドレス</label>
+					<input class="form-control" id="mail" type="email" name="mail" autocomplete="email">
 				</div>
-				<div class="mb-3">
-					<label class="form-label">名前</label> <input type="text" name="name"
-						value="u01" class="form-control">
+				<div class="form-group">
+					<label for="name">名前</label>
+					<input class="form-control" id="name" type="text" name="name" autocomplete="name">
 				</div>
-				<div class="mb-3">
-					<label class="form-label">年齢</label> <input type="text" name="age"
-						value="1" class="form-control">
+				<div class="form-group">
+					<label for="age">年齢</label>
+					<input class="form-control" id="age" type="number" name="age" min="0">
 				</div>
-				<input
-					type="submit" name="bt" value="エントリー" class="btn btn-primary">
+				<button class="btn btn-primary" type="submit" name="bt" value="エントリー">CREATE ACCOUNT</button>
+				<c:if test="${not empty errorMsg}">
+					<p class="form-error"><c:out value="${errorMsg}" /></p>
+				</c:if>
 			</form>
-			<p>
-				<c:out value="${errorMsg}" />
-			</p>
-		</div>
+		</section>
+		<footer><span>Java Blog // Account Registration</span><span>NEW_USER: <strong>READY</strong></span></footer>
 	</main>
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-		crossorigin="anonymous"></script>
 </body>
 </html>

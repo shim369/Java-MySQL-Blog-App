@@ -1,29 +1,30 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>投稿完了 | Java Blog</title>
-<link
-	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-	rel="stylesheet"
-	integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-	crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 	<%@ include file="header.jsp"%>
-	<main>
-		<div class="container p-5">
-			<h2 class="mb-5 text-center">ブログ投稿成功</h2>
-			<p>ブログの投稿が成功しました。</p>
-			<a href="PostBlogServlet?userId=${sessionScope.userId}">別のブログを投稿する</a><br>
-			<a href="IndexServlet">トップへ</a>
-		</div>
+	<main class="main-container">
+		<section class="page-panel">
+			<h1 class="page-title">// TRANSMISSION_SAVED</h1>
+			<div class="message-panel">
+				<p>ブログの投稿が成功しました。</p>
+				<div class="page-actions">
+					<a class="btn btn-primary" href="${pageContext.request.contextPath}/PostBlogServlet?userId=${sessionScope.userId}">WRITE ANOTHER</a>
+					<a class="btn" href="${pageContext.request.contextPath}/IndexServlet">BACK TO ARCHIVE</a>
+				</div>
+			</div>
+		</section>
+		<footer><span>Java Blog // Content Archive</span><span>STATUS: <strong>SAVED</strong></span></footer>
 	</main>
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-		crossorigin="anonymous"></script>
 </body>
 </html>

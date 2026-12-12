@@ -1,160 +1,131 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions"%>
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ブログ投稿 | Java Blog</title>
-<link
-	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-	rel="stylesheet"
-	integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM"
-	crossorigin="anonymous">
-<link rel="stylesheet"
-	href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイログ | Java Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
 	<%@ include file="header.jsp"%>
-	<main>
-		<div class="container p-5">
-			<h2 class="mb-5 text-center">ブログを投稿する</h2>
-			<form action="PostBlogServlet" method="post"
-				enctype="multipart/form-data">
-				<div class="mb-3">
-					<label class="form-label">タイトル</label> <input type="text"
-						name="title" class="form-control" required>
+	<main class="main-container">
+		<section class="page-panel" id="new-post">
+			<h1 class="page-title">// NEW_TRANSMISSION</h1>
+			<c:if test="${not empty errorMsg}">
+				<p class="form-error"><c:out value="${errorMsg}" /></p>
+			</c:if>
+			<form class="form-grid" action="${pageContext.request.contextPath}/PostBlogServlet"
+				method="post" enctype="multipart/form-data">
+				<div class="form-group">
+					<label for="new-title">タイトル</label>
+					<input class="form-control" id="new-title" type="text" name="title" required>
 				</div>
-				<div class="mb-3">
-					<label class="form-label">内容</label>
-					<textarea name="content" rows="5" cols="50" class="form-control" required></textarea>
+				<div class="form-group">
+					<label for="new-content">内容</label>
+					<textarea class="form-control" id="new-content" name="content" required></textarea>
 				</div>
-				<div class="mb-3">
-					<label for="image" class="form-label">画像</label> <input type="file"
-						class="form-control" id="image" name="image_url">
+				<div class="form-group">
+					<label for="new-image">画像</label>
+					<input class="form-control" id="new-image" type="file" name="image_url" accept="image/*">
 				</div>
-				<input type="submit" value="投稿" class="btn btn-primary"> <input
-					type="hidden" name="userId" value="${userId}">
+				<button class="btn btn-primary" type="submit">SAVE TRANSMISSION</button>
 			</form>
-			<h2 class="mt-5 mb-5 text-center">
-				<c:out value="${userId}" />
-				さんのブログ一覧
-			</h2>
-			<div class="row">
-				<c:forEach var="blog" items="${blogList}">
-					<div class="col-12 col-md-4">
-						<div class="card mb-5 m-auto">
-							<c:choose>
-								<c:when test="${empty blog.imageUrl}">
-									<img src="${pageContext.request.contextPath}/images/dummy.png"
-										class="card-img-top custom-img" alt="No Image">
-								</c:when>
-								<c:otherwise>
-									<img src="${pageContext.request.contextPath}/${blog.imageUrl}"
-										class="card-img-top custom-img" alt="${blog.title}">
-								</c:otherwise>
-							</c:choose>
-							<div class="card-body">
-								<h5 class="card-title">${blog.title}</h5>
-								<p class="card-text date-icon">
-									<i class="bi bi-clock"></i>${blog.createdAt}</p>
-								<button type="button" class="btn btn-primary"
-									data-bs-toggle="modal" data-bs-target="#modal${blog.id}">
-									編集</button>
-								<button type="button" class="btn btn-danger"
-									onclick="confirmDelete(${blog.id})">削除</button>
-								<!-- モーダルの設定 -->
-								<div class="modal fade" id="modal${blog.id}" tabindex="-1"
-									aria-labelledby="exampleModalLabel">
-									<div
-										class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-										<div class="modal-content">
-											<div class="modal-header">
-												<h1 class="modal-title fs-5" id="exampleModalLabel">
-													編集フォーム</h1>
-												<button type="button" class="btn-close"
-													data-bs-dismiss="modal" aria-label="閉じる"></button>
-											</div>
-											<div class="modal-body">
-												<form action="UpdateBlogServlet" method="post"
-													enctype="multipart/form-data">
-													<input type="hidden" name="id" value="${blog.id}">
-													<input type="hidden" name="userId" value="${blog.userId}">
-													<input type="hidden" name="existingImageUrl"
-														value="${blog.imageUrl}">
-													<div class="mb-3">
-														<label for="title" class="form-label">タイトル：</label> <input
-															type="text" name="title" id="title" class="form-control"
-															value="${blog.title}">
-													</div>
-													<div class="mb-3">
-														<label for="content" class="form-label">内容：</label>
-														<textarea name="content" id="content" class="form-control">${blog.content}</textarea>
-													</div>
-													<div class="mb-3">
-														<label for="imageUrl" class="form-label">画像URL：</label> <input
-															type="file" name="image_url" id="imageUrl"
-															class="form-control" onchange="previewImage(event)">
-														<div class="mt-2">
-															<label for="previewImage" class="form-label">現在の画像：</label>
-															<img id="previewImage"
-																src="<c:if test='${not empty blog.imageUrl}'>${pageContext.request.contextPath}/${blog.imageUrl}</c:if>
-            <c:if test='${empty blog.imageUrl}'>${pageContext.request.contextPath}/images/dummy.png</c:if>"
-																alt="Current Image" class="img-thumbnail">
-														</div>
-													</div>
-													<div>
-														<button type="submit" class="btn btn-success">更新</button>
-													</div>
-												</form>
+		</section>
 
-											</div>
-											<div class="modal-footer">
-												<p class="date-icon">
-													<i class="bi bi-clock"></i>${blog.createdAt}</p>
-											</div>
-											<!-- /.modal-footer -->
-										</div>
-										<!-- /.modal-content -->
-									</div>
-									<!-- /.modal-dialog -->
-								</div>
-								<!-- /.modal -->
-							</div>
-						</div>
-					</div>
-				</c:forEach>
+		<section class="my-posts" aria-labelledby="my-posts-title">
+			<div class="section-header">
+				<h2 id="my-posts-title">// MY_ARCHIVE: <c:out value="${userId}" /></h2>
 			</div>
-		</div>
+			<div class="post-list">
+				<c:choose>
+					<c:when test="${empty blogList}">
+						<p class="empty-state">まだ投稿がありません。上のフォームから最初のログを作成してください。</p>
+					</c:when>
+					<c:otherwise>
+						<c:forEach var="blog" items="${blogList}">
+							<article class="post-card my-post-card">
+								<div class="post-thumb">
+									<c:choose>
+										<c:when test="${empty blog.imageUrl}">
+											<img src="${pageContext.request.contextPath}/images/default-log.jpg" alt="">
+										</c:when>
+										<c:otherwise>
+											<img src="${pageContext.request.contextPath}/${blog.imageUrl}" alt=""
+												onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/default-log.jpg'">
+										</c:otherwise>
+									</c:choose>
+								</div>
+								<div class="post-body">
+									<h3 class="post-title"><c:out value="${blog.title}" /></h3>
+									<div class="post-meta"><span>CREATED_AT:</span> <c:out value="${blog.createdAt}" /></div>
+									<p class="post-snippet"><c:out value="${blog.content}" /></p>
+									<div class="post-footer">
+										<details>
+											<summary>EDIT TRANSMISSION</summary>
+											<form class="form-grid" action="${pageContext.request.contextPath}/UpdateBlogServlet"
+												method="post" enctype="multipart/form-data">
+												<input type="hidden" name="id" value="${blog.id}">
+												<input type="hidden" name="userId" value="${fn:escapeXml(blog.userId)}">
+												<input type="hidden" name="existingImageUrl" value="${fn:escapeXml(blog.imageUrl)}">
+												<div class="form-group">
+													<label for="title-${blog.id}">タイトル</label>
+													<input class="form-control" id="title-${blog.id}" type="text" name="title" value="${fn:escapeXml(blog.title)}" required>
+												</div>
+												<div class="form-group">
+													<label for="content-${blog.id}">内容</label>
+													<textarea class="form-control" id="content-${blog.id}" name="content" required><c:out value="${blog.content}" /></textarea>
+												</div>
+												<div class="form-group">
+													<label for="image-${blog.id}">画像（変更する場合のみ選択）</label>
+													<input class="form-control" id="image-${blog.id}" type="file" name="image_url" accept="image/*">
+													<c:choose>
+														<c:when test="${empty blog.imageUrl}">
+															<img class="preview-image" src="${pageContext.request.contextPath}/images/default-log.jpg" alt="">
+														</c:when>
+														<c:otherwise>
+															<img class="preview-image" src="${pageContext.request.contextPath}/${blog.imageUrl}" alt=""
+																onerror="this.onerror=null;this.src='${pageContext.request.contextPath}/images/default-log.jpg'">
+														</c:otherwise>
+													</c:choose>
+												</div>
+												<button class="btn" type="submit">UPDATE</button>
+											</form>
+										</details>
+										<div class="crud-actions">
+											<button class="btn-mini delete" type="button"
+												data-delete-url="${pageContext.request.contextPath}/DeleteBlogServlet?blogId=${blog.id}">DELETE</button>
+										</div>
+									</div>
+								</div>
+							</article>
+						</c:forEach>
+					</c:otherwise>
+				</c:choose>
+			</div>
+		</section>
+		<footer><span>Java Blog // Personal Archive</span><span>USER: <strong><c:out value="${userId}" /></strong></span></footer>
 	</main>
-	<script
-		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-		integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz"
-		crossorigin="anonymous"></script>
 	<script>
-    function confirmDelete(blogId) {
-        if (confirm("本当に削除しますか？")) {
-            deleteBlog(blogId);
-        }
-    }
-
-    function deleteBlog(blogId) {
-        fetch('DeleteBlogServlet?blogId=' + blogId, {
-            method: 'DELETE'
-        })
-        .then(response => {
-            if (response.ok) {
-                location.reload();
-            } else {
-                alert('削除に失敗しました。');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('削除に失敗しました。');
-        });
-    }
-</script>
+		document.querySelectorAll("[data-delete-url]").forEach((button) => {
+			button.addEventListener("click", async () => {
+				if (!window.confirm("このログを削除しますか？")) return;
+				try {
+					const response = await fetch(button.dataset.deleteUrl, { method: "DELETE" });
+					if (!response.ok) throw new Error("Delete request failed: " + response.status);
+					window.location.reload();
+				} catch (error) {
+					console.error(error);
+					window.alert("削除に失敗しました。時間をおいて再度お試しください。");
+				}
+			});
+		});
+	</script>
 </body>
 </html>
