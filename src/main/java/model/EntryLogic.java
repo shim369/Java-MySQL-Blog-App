@@ -9,7 +9,6 @@ public class EntryLogic {
 		try {
 			request.setCharacterEncoding( "UTF-8" );
 		} catch (UnsupportedEncodingException e) {
-			// TODO 自動生成された catch ブロック
 			e.printStackTrace();
 		}
 		//

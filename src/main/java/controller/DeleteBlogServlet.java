@@ -21,7 +21,6 @@ public class DeleteBlogServlet extends HttpServlet {
      */
     public DeleteBlogServlet() {
         super();
-        // TODO Auto-generated constructor stub
     }
 
 	/**

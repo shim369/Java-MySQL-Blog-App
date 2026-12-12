@@ -34,7 +34,6 @@ public class PostBlogServlet extends HttpServlet {
 	 */
 	public PostBlogServlet() {
 		super();
-		// TODO Auto-generated constructor stub
 	}
 
 	/**
