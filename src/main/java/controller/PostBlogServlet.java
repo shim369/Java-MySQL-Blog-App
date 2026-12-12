@@ -73,6 +73,7 @@ public class PostBlogServlet extends HttpServlet {
 	    String fileName = getSubmittedFileName(filePart);
 	    String filePath = null;
 
+	    String imageUrl = null;
 	    if (filePart != null && filePart.getSize() > 0) {
 	        String uploadDir = getServletContext().getRealPath("/uploads");
 	        File uploadDirFile = new File(uploadDir);
@@ -81,11 +82,9 @@ public class PostBlogServlet extends HttpServlet {
 	        }
 	        filePath = uploadDir + File.separator + fileName;
 	        filePart.write(filePath);
-	    } else {
-	        fileName = "dummy.png";
+	        imageUrl = "uploads/" + fileName;
 	    }
 
-	    String imageUrl = "uploads/" + fileName; // Set imageUrl
 	    Blog blog = new Blog(userId, title, content, imageUrl);
 	    BlogDAO blogDAO = new BlogDAO();
 	    boolean result = blogDAO.create(blog);
