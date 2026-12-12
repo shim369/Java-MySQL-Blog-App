@@ -33,8 +33,9 @@ public class IndexServlet extends HttpServlet {
                 // デバッグ用ログ出力
                 LOGGER.log(Level.INFO, "Fetched blog list: {0}", blogList);
 
-                // リクエストにデータを設定
+                // リクエストにデータを設定（一覧は新しい順。先頭が最新の記事）
                 request.setAttribute("blogList", blogList);
+                request.setAttribute("authorCount", blogList.stream().map(Blog::getUserId).distinct().count());
 
                 // 非同期処理完了後にフォワードを行う
                 asyncContext.dispatch("/WEB-INF/jsp/index.jsp");
