@@ -9,13 +9,16 @@ Java のサーブレット・JSP・MySQL で、DAO を使った MVC の形で作
 |---|---|
 | サーバー | Java 21 / Jakarta Servlet 6 / JSP + JSTL / Tomcat |
 | データベース | MySQL(JDBC・MySQL Connector/J 8.0) |
+| 画面 | 独自 CSS / JavaScript / Three.js(トップページの 3D 演出) |
 
 ![トップページ(ログイン前)](docs/top.png)
 
 ## 機能
 
 - アカウント登録とログイン・ログアウト(セッション)
-- 記事の作成・編集・削除(タイトル・本文・画像の URL)
+- 全ユーザーの記事一覧(新しい順)と、タイトル・本文・ユーザー名での検索
+- 記事数・投稿者数・最終更新日の表示
+- 記事の作成・編集・削除(タイトル・本文・画像のアップロード)。削除は確認ダイアログのあとに実行
 - ログイン中のユーザーの記事一覧
 
 ## 構成
@@ -26,7 +29,9 @@ Java のサーブレット・JSP・MySQL で、DAO を使った MVC の形で作
 | モデル | `src/main/java/model/` — `LoginLogic`・`EntryLogic` |
 | DAO | `src/main/java/dao/` — `AccountsDAO`・`BlogDAO`・`DbConfig`(接続設定) |
 | Bean | `src/main/java/beans/` — `Account`・`Blog`・`Login` |
-| ビュー | `src/main/webapp/WEB-INF/jsp/*.jsp` |
+| ビュー | `src/main/webapp/WEB-INF/jsp/*.jsp`(`header.jsp` は共通ヘッダー) |
+| 画面の素材 | `src/main/webapp/` — `css/style.css`・`js/main.js`・`js/three-scene.min.js`・`images/` |
+| Three.js のソース | `frontend/three-scene.js`(ビルドして `js/three-scene.min.js` を作る) |
 
 ## 起動方法
 
@@ -67,3 +72,15 @@ Java のサーブレット・JSP・MySQL で、DAO を使った MVC の形で作
    未設定時は `jdbc:mysql://localhost/javablog?...`・`root`・空のパスワードが使われます。
 
 3. Eclipse に動的 Web プロジェクトとして取り込み、Tomcat 10.1 以降で起動して `/IndexServlet` を開きます。
+
+## トップページの 3D 演出を編集するとき
+
+`frontend/three-scene.js` を編集したら、次のコマンドで `src/main/webapp/js/three-scene.min.js` を作り直します(Node.js が必要です)。アプリを動かすだけなら、この手順は必要ありません。
+
+```sh
+cd frontend
+npm install
+npm run build:three
+```
+
+OS の「視差効果を減らす」設定がオンのときは、アニメーションを止めて表示します。WebGL が使えない環境では 3D 演出なしで表示されます。
