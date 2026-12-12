@@ -50,7 +50,18 @@ Users create an account, log in, and write, edit and delete their own posts.
    );
    ```
 
-2. Set the connection settings as environment variables for Tomcat (`DB_URL`, `DB_USER`, `DB_PASS`).
-   They default to `jdbc:mysql://localhost/javablog?...`, `root` and an empty password.
+2. Copy `.env.example` to `.env` and set your MySQL connection details.
+   `.env` is ignored by Git. Load it in the shell that starts Tomcat:
+
+   ```sh
+   cp .env.example .env
+   # Replace DB_PASS in .env with your local MySQL password first.
+   set -a
+   . ./.env
+   set +a
+   ```
+
+   Start Tomcat from that shell. You can also set `DB_URL`, `DB_USER` and `DB_PASS` directly.
+   If unset, the app defaults to `jdbc:mysql://localhost/javablog?...`, `root` and an empty password.
 
 3. Import the project into Eclipse (Dynamic Web Project), run it on Tomcat 10.1 or later, and open `/IndexServlet`.

@@ -50,7 +50,18 @@ Java のサーブレット・JSP・MySQL で、DAO を使った MVC の形で作
    );
    ```
 
-2. 接続情報を Tomcat の環境変数(`DB_URL`・`DB_USER`・`DB_PASS`)で渡します。
-   省略すると `jdbc:mysql://localhost/javablog?...`・`root`・空のパスワードになります。
+2. `.env.example` を `.env` にコピーし、MySQL の接続情報を設定します。
+   `.env` は Git の追跡対象外です。Tomcat を起動するシェルで環境変数を読み込んでください。
+
+   ```sh
+   cp .env.example .env
+   # .env の DB_PASS を自分の MySQL パスワードに変更してから実行
+   set -a
+   . ./.env
+   set +a
+   ```
+
+   このシェルから Tomcat を起動します。環境変数を直接設定する場合は `DB_URL`・`DB_USER`・`DB_PASS` を使用してください。
+   未設定時は `jdbc:mysql://localhost/javablog?...`・`root`・空のパスワードが使われます。
 
 3. Eclipse に動的 Web プロジェクトとして取り込み、Tomcat 10.1 以降で起動して `/IndexServlet` を開きます。
