@@ -1,0 +1,11 @@
+{
+  "name": "java-mysql-blog-frontend",
+  "private": true,
+  "scripts": {
+    "build:three": "esbuild three-scene.js --bundle --minify --format=iife --target=es2019 --outfile=../src/main/webapp/js/three-scene.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}

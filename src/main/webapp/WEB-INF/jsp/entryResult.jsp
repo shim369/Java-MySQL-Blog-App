@@ -6,31 +6,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>登録結果 | Java Blog</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<title>REGISTERED | Java//MySQL Blog</title>
+<link rel="icon" href="${pageContext.request.contextPath}/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
 </head>
 <body>
-	<%@ include file="header.jsp"%>
-	<main class="main-container">
-		<section class="page-panel">
-			<h1 class="page-title">// ACCOUNT_REGISTRATION</h1>
-			<div class="message-panel">
-				<c:choose>
-					<c:when test="${account != null}">
-						<p>アカウントの登録が完了しました。</p>
-						<a class="btn btn-primary" href="${pageContext.request.contextPath}/PostBlogServlet?userId=${sessionScope.userId}">MY POSTS</a>
-					</c:when>
-					<c:otherwise>
-						<p class="form-error">アカウントを登録できませんでした。</p>
-						<a class="btn" href="${pageContext.request.contextPath}/EntryServlet">TRY AGAIN</a>
-					</c:otherwise>
-				</c:choose>
-			</div>
-		</section>
-		<footer><span>Java Blog // Account Registration</span><span>STATUS: <strong>COMPLETE</strong></span></footer>
-	</main>
+
+<%@ include file="header.jsp"%>
+
+<main class="result">
+  <div class="result-box">
+    <c:choose>
+      <c:when test="${account != null}">
+        <p class="result-code">STATUS 201 // ACCOUNT_REGISTRATION COMPLETE</p>
+        <h1 class="result-title"><span class="glitch" data-text="Access">Access</span><br><span class="outline">Granted</span><span class="pink">.</span></h1>
+        <p class="result-msg">アカウントの登録が完了しました。<br>さっそく最初の記事を書いてみましょう。</p>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <p class="log" aria-hidden="true">&gt; create operator ........ <span>OK</span><br>&gt; allocate archive ....... <span>OK</span><br>&gt; open session ........... <span>OK</span></p>
+        <div class="actions">
+          <a class="btn btn-primary" href="${ctx}/PostBlogServlet?userId=${sessionScope.userId}#composer">MY POSTS →</a>
+          <a class="btn" href="${ctx}/IndexServlet">BACK TO ARCHIVE</a>
+        </div>
+      </c:when>
+      <c:otherwise>
+        <p class="result-code">STATUS 400 // ACCOUNT_REGISTRATION FAILED</p>
+        <h1 class="result-title"><span class="glitch" data-text="Access">Access</span><br><span class="outline">Denied</span><span class="pink">.</span></h1>
+        <p class="result-msg">アカウントを登録できませんでした。<br>入力内容を確認して、もう一度お試しください。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="${ctx}/EntryServlet">TRY AGAIN →</a>
+          <a class="btn" href="${ctx}/IndexServlet">BACK TO ARCHIVE</a>
+        </div>
+      </c:otherwise>
+    </c:choose>
+  </div>
+</main>
+
+<script src="${ctx}/js/main.js"></script>
 </body>
 </html>

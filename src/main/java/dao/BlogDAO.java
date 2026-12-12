@@ -73,7 +73,11 @@ public class BlogDAO {
     public List<Blog> findByUserId(String userId) {
         List<Blog> blogList = new ArrayList<>();
         try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS)) {
-            String sql = "SELECT id, title, content, created_at, image_url FROM blogs WHERE user_id = ?";
+            String sql = "SELECT b.id, b.title, b.content, b.created_at, b.image_url, a.name "
+                    + "FROM blogs b "
+                    + "LEFT JOIN accounts a ON b.user_id = a.user_id "
+                    + "WHERE b.user_id = ? "
+                    + "ORDER BY b.created_at DESC, b.id DESC";
             PreparedStatement pStmt = conn.prepareStatement(sql);
             pStmt.setString(1, userId);
 
@@ -131,7 +135,8 @@ public class BlogDAO {
         try (Connection conn = DriverManager.getConnection(JDBC_URL, DB_USER, DB_PASS)) {
         	String sql = "SELECT b.id, b.user_id, b.title, b.content, b.created_at, b.image_url, a.name "
                     + "FROM blogs b "
-                    + "JOIN accounts a ON b.user_id = a.user_id";
+                    + "JOIN accounts a ON b.user_id = a.user_id "
+                    + "ORDER BY b.created_at DESC, b.id DESC";
             PreparedStatement pStmt = conn.prepareStatement(sql);
 
             ResultSet rs = pStmt.executeQuery();

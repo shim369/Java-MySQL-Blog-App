@@ -61,7 +61,9 @@ public class LoginServlet extends HttpServlet {
 			dispatcher.forward(request, response);
 		}
 		else {
-			response.sendRedirect( "LoginServlet" );
+			request.setAttribute( "errorMsg", "ユーザーIDまたはパスワードが正しくありません。" );
+			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/login.jsp");
+			dispatcher.forward(request, response);
 		}
 	}
 
